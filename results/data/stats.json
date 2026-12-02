@@ -1,0 +1,340 @@
+{
+  "funnel": [
+    [
+      "raw",
+      1659083
+    ],
+    [
+      "unicode_whitespace_normalised",
+      1659083
+    ],
+    [
+      "english_apostrophes_joined",
+      1659083
+    ],
+    [
+      "empty",
+      1652981
+    ],
+    [
+      "junk_or_software_string",
+      1584790
+    ],
+    [
+      "wrong_script",
+      1542646
+    ],
+    [
+      "identical_source_target",
+      1542646
+    ],
+    [
+      "too_short",
+      1115545
+    ],
+    [
+      "too_long",
+      1008959
+    ],
+    [
+      "bad_length_ratio",
+      990314
+    ],
+    [
+      "duplicate",
+      799713
+    ],
+    [
+      "leakage_dev_test",
+      799713
+    ]
+  ],
+  "removed_counts": {
+    "empty": 6102,
+    "junk_or_software_string": 68191,
+    "wrong_script": 42144,
+    "identical_source_target": 0,
+    "too_short": 427101,
+    "too_long": 106586,
+    "bad_length_ratio": 18645,
+    "duplicate": 190601,
+    "leakage_dev_test": 0
+  },
+  "clean_pool_size": 799713,
+  "train_subset_size": 150000,
+  "debug_subset_size": 2000,
+  "dev_size": 520,
+  "test_size": 2507,
+  "leakage_overlaps_in_train_subset": 0,
+  "config": {
+    "dataset_name": "cfilt/iitb-english-hindi",
+    "train_subset_size": 150000,
+    "debug_subset_size": 2000,
+    "unicode_form": "NFC",
+    "fix_split_apostrophes": true,
+    "min_words": 3,
+    "max_words": 40,
+    "max_length_ratio": 2.0,
+    "min_script_ratio": 0.7,
+    "dedup_on": "source",
+    "removed_examples_per_rule": 5
+  },
+  "splits": {
+    "raw_train_before_cleaning": {
+      "pairs": 1652981,
+      "en_words": {
+        "mean": 13.06,
+        "median": 9,
+        "max": 1917,
+        "min": 1
+      },
+      "hi_words": {
+        "mean": 14.11,
+        "median": 9,
+        "max": 1380,
+        "min": 1
+      },
+      "en_vocab_size": 191092,
+      "hi_vocab_size": 411303
+    },
+    "train": {
+      "pairs": 150000,
+      "en_words": {
+        "mean": 14.65,
+        "median": 13.0,
+        "max": 40,
+        "min": 3
+      },
+      "hi_words": {
+        "mean": 15.56,
+        "median": 14.0,
+        "max": 40,
+        "min": 3
+      },
+      "en_vocab_size": 67790,
+      "hi_vocab_size": 106139
+    },
+    "dev": {
+      "pairs": 520,
+      "en_words": {
+        "mean": 17.71,
+        "median": 16.0,
+        "max": 62,
+        "min": 3
+      },
+      "hi_words": {
+        "mean": 17.9,
+        "median": 16.0,
+        "max": 59,
+        "min": 3
+      },
+      "en_vocab_size": 2294,
+      "hi_vocab_size": 2549
+    },
+    "test": {
+      "pairs": 2507,
+      "en_words": {
+        "mean": 19.7,
+        "median": 18,
+        "max": 81,
+        "min": 3
+      },
+      "hi_words": {
+        "mean": 22.75,
+        "median": 20,
+        "max": 76,
+        "min": 3
+      },
+      "en_vocab_size": 8147,
+      "hi_vocab_size": 8365
+    }
+  },
+  "length_buckets_en_words": {
+    "train": {
+      "1-10": 57760,
+      "11-20": 56432,
+      "21-30": 27079,
+      "31-40": 8729,
+      ">40": 0
+    },
+    "dev": {
+      "1-10": 109,
+      "11-20": 251,
+      "21-30": 118,
+      "31-40": 33,
+      ">40": 9
+    },
+    "test": {
+      "1-10": 404,
+      "11-20": 1091,
+      "21-30": 668,
+      "31-40": 262,
+      ">40": 82
+    }
+  },
+  "top20_en": [
+    [
+      "the",
+      143386
+    ],
+    [
+      "of",
+      88495
+    ],
+    [
+      "and",
+      65453
+    ],
+    [
+      "to",
+      55368
+    ],
+    [
+      "in",
+      47511
+    ],
+    [
+      "a",
+      42679
+    ],
+    [
+      "is",
+      34027
+    ],
+    [
+      "for",
+      21327
+    ],
+    [
+      "that",
+      18815
+    ],
+    [
+      "it",
+      15781
+    ],
+    [
+      "on",
+      14334
+    ],
+    [
+      "be",
+      14170
+    ],
+    [
+      "are",
+      13706
+    ],
+    [
+      "this",
+      13553
+    ],
+    [
+      "was",
+      12950
+    ],
+    [
+      "with",
+      12916
+    ],
+    [
+      "he",
+      12824
+    ],
+    [
+      "as",
+      12574
+    ],
+    [
+      "you",
+      11931
+    ],
+    [
+      "by",
+      11876
+    ]
+  ],
+  "top20_hi": [
+    [
+      "के",
+      95153
+    ],
+    [
+      "है",
+      77900
+    ],
+    [
+      "में",
+      64190
+    ],
+    [
+      "की",
+      52590
+    ],
+    [
+      "और",
+      52496
+    ],
+    [
+      "से",
+      38620
+    ],
+    [
+      "को",
+      35948
+    ],
+    [
+      "का",
+      35347
+    ],
+    [
+      "हैं",
+      23664
+    ],
+    [
+      "एक",
+      22085
+    ],
+    [
+      "लिए",
+      21240
+    ],
+    [
+      "पर",
+      20376
+    ],
+    [
+      "कि",
+      17866
+    ],
+    [
+      "नहीं",
+      15020
+    ],
+    [
+      "भी",
+      14820
+    ],
+    [
+      "यह",
+      14355
+    ],
+    [
+      "जो",
+      13310
+    ],
+    [
+      "किया",
+      13022
+    ],
+    [
+      "ने",
+      12222
+    ],
+    [
+      "हो",
+      12112
+    ]
+  ],
+  "plot_font": "Nirmala UI"
+}

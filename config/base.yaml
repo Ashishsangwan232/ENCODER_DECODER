@@ -13,10 +13,19 @@ tgt_lang: hi              # target language (what we write)
 
 # --- Data ---
 data:
-  dataset_name: cfilt/iitb-english-hindi   # IIT Bombay En-Hi parallel corpus (Hugging Face)
-  train_subset_size: 150000   # PLACEHOLDER — final value decided in Step 1 plan
-  max_tokens: 40              # PLACEHOLDER — longest sentence we keep, confirmed in Step 1
-  debug_subset_size: 2000     # tiny subset for quick CPU tests of the whole pipeline
+  dataset_name: cfilt/iitb-english-hindi   # IIT Bombay En-Hi parallel corpus v3.1 (Hugging Face)
+  train_subset_size: 150000   # training pairs we keep after cleaning (random sample, seed 42)
+  debug_subset_size: 2000     # tiny subset (taken from the 150k) for quick CPU tests
+
+  # --- Cleaning rules (applied to TRAIN only; dev/test only get Unicode + whitespace fixes) ---
+  unicode_form: NFC           # one fixed way to store each letter (e.g. क़ = क + ़)
+  fix_split_apostrophes: true # train English only: "Nurpur 's" -> "Nurpur's", "do n't" -> "don't" (test English is not split)
+  min_words: 3               # drop pairs with fewer words on either side (dictionary / menu entries)
+  max_words: 40               # drop pairs with more words on either side (slow, often misaligned)
+  max_length_ratio: 2.0       # drop if longer side / shorter side (in words) is above this
+  min_script_ratio: 0.7       # share of letters that must be in the right script (Devanagari / Latin)
+  dedup_on: source            # "source" = drop repeated English sentences; "pair" = only exact duplicate pairs
+  removed_examples_per_rule: 5  # how many removed pairs to save per rule (for the viva)
 
 # --- Hardware ---
 device: auto              # "auto" = use GPU (cuda) if available, otherwise CPU

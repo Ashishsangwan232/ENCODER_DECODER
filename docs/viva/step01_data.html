@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 — Data: Parallel corpus & cleaning | Viva Notes</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #5b6270;
+    --accent: #2f5bd3; --accent-soft: #e8eefc; --green: #1d7a4f; --green-soft: #e5f4ec;
+    --amber: #9a6200; --amber-soft: #fdf3dc; --red: #b03a2e; --red-soft: #fbeaea; --line: #e3e1da;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif; }
+  .hi { font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
+  header { background: #1f2a44; color: #fff; padding: 40px 24px 32px; }
+  header .wrap { max-width: 940px; margin: auto; }
+  header .tag { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  header h1 { margin: 6px 0 8px; font-size: 32px; line-height: 1.25; }
+  header p { margin: 0; opacity: .85; }
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 5; }
+  nav .wrap { max-width: 940px; margin: auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 24px; }
+  nav a { white-space: nowrap; font-size: 14px; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
+  nav a:hover { background: var(--accent-soft); color: var(--accent); }
+  main { max-width: 940px; margin: auto; padding: 8px 24px 80px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin-top: 24px; }
+  h2 { margin: 0 0 12px; font-size: 23px; }
+  h2 .num { display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 16px; margin-right: 10px; }
+  h3 { margin: 26px 0 8px; font-size: 19px; color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1efe9; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .analogy { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .analogy::before { content: "💡 Analogy"; display: block; font-weight: 700; color: var(--amber); font-size: 14px; margin-bottom: 2px; }
+  .warn { background: var(--red-soft); border-left: 4px solid var(--red); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .warn::before { content: "⚠️ Honest limitation"; display: block; font-weight: 700; color: var(--red); font-size: 14px; margin-bottom: 2px; }
+  .say { background: var(--green-soft); border: 2px solid var(--green); border-radius: 12px; padding: 16px 20px; }
+  .say::before { content: "🎤 How to say it in viva"; display: block; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+  .say p { margin: 0; font-style: italic; }
+  .note { color: var(--muted); font-size: 15px; }
+  .mermaid { background: #fff; text-align: center; margin: 14px 0; }
+  figure { margin: 18px 0; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fcfbf8; }
+  details[open] { background: #fff; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 2px; }
+  code { background: #f1efe9; padding: 1px 6px; border-radius: 5px; font-size: 14px; }
+  .big { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .big div { flex: 1 1 150px; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
+  .big b { display: block; font-size: 24px; color: var(--accent); }
+  .big span { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="tag">Viva notes · Step 1 of 10</div>
+  <h1>Data — Parallel corpus, cleaning &amp; statistics</h1>
+  <p>IIT Bombay English-Hindi corpus → 150,000 clean training pairs</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#did">1. What we did</a><a href="#diagram">2. Diagram</a><a href="#concepts">3. Concepts</a>
+  <a href="#params">4. Parameters</a><a href="#stats">5. Data statistics</a><a href="#observed">6. Observed</a>
+  <a href="#say">7. Say it</a><a href="#qa">8. Q&amp;A</a>
+</div></nav>
+
+<main>
+
+<section id="did">
+  <h2><span class="num">1</span>What we did (simple)</h2>
+  <p>We downloaded the <b>IIT Bombay English-Hindi corpus</b>: 1.66 million English sentences, each paired with its
+  Hindi translation. A lot of it is junk (software menu text, single dictionary words, repeats, broken pairs).
+  We cleaned it with 10 simple rules, took a <b>random 150,000 clean pairs</b> for training, and kept the
+  <b>official dev and test sets</b> almost untouched, so our scores are fair and comparable.</p>
+  <div class="big">
+    <div><b>1,659,083</b><span>raw training pairs</span></div>
+    <div><b>799,713</b><span>left after cleaning (48%)</span></div>
+    <div><b>150,000</b><span>our training subset</span></div>
+    <div><b>520 / 2,507</b><span>dev / test pairs (official)</span></div>
+  </div>
+  <p class="note">Files: <code>data/processed/{train,dev,test}.{en,hi}</code>. Line N of the <code>.en</code> file is the translation of line N of the <code>.hi</code> file.
+  Code: <code>src/data/download.py</code>, <code>clean.py</code>, <code>stats.py</code>. All numbers: <code>results/data/stats.json</code>.</p>
+</section>
+
+<section id="diagram">
+  <h2><span class="num">2</span>Diagram — the data pipeline</h2>
+  <div class="mermaid">
+flowchart TB
+    A["Hugging Face: cfilt/iitb-english-hindi"] --> B["download.py<br/>data/raw: train 1.66M, dev 520, test 2,507"]
+    B --> C["TRAIN only: 10 cleaning rules<br/>clean.py"]
+    B --> D["DEV + TEST: only Unicode + space fix<br/>no filtering"]
+    C --> E["Clean pool: 799,713 pairs"]
+    E --> F["Random sample, seed 42<br/>150,000 training pairs"]
+    F --> G["debug subset: 2,000 pairs<br/>for quick CPU tests"]
+    F --> H["data/processed"]
+    D --> H
+    H --> I["stats.py: numbers + 4 figures"]
+  </div>
+</section>
+
+<section id="concepts">
+  <h2><span class="num">3</span>Key concepts explained</h2>
+
+  <h3>3.1 What is parallel data, and why do we need it?</h3>
+  <div class="analogy">A student learns translation from a textbook that shows an English sentence on the left
+  and its Hindi translation on the right, thousands of times. The model learns the same way. It never gets grammar
+  rules — only examples.</div>
+  <p><b>Parallel data</b> = the same sentence in two languages, matched line by line. The model sees
+  <i>"I am going home"</i> next to <span class="hi"><i>"मैं घर जा रहा हूँ"</i></span> and slowly learns which words and patterns go together.
+  If the pairs are wrong, the model learns wrong things. So <b>data quality decides the ceiling</b> of every model we build.</p>
+  <p>IITB mixes many sources. In our samples we saw government and legal text, encyclopedia-style articles, religious texts,
+  stories, and <b>software menus</b> (GNOME/KDE). That last one is where most junk comes from.</p>
+
+  <h3>3.2 Train, dev, test — three different jobs</h3>
+  <div class="analogy">Train = the textbook the student studies. Dev = the practice tests used while studying, to decide
+  when to stop. Test = the final exam, seen only once at the end.</div>
+  <table>
+    <tr><th>Split</th><th>Size</th><th>Used for</th><th>Did we clean it?</th></tr>
+    <tr><td>Train</td><td class="n">150,000</td><td>Learning the weights</td><td>Yes, all 10 rules</td></tr>
+    <tr><td>Dev</td><td class="n">520</td><td>Checking progress each epoch, early stopping, picking settings</td><td>Only Unicode + spaces</td></tr>
+    <tr><td>Test</td><td class="n">2,507</td><td>Final scores for M1–M4 (same for all)</td><td>Only Unicode + spaces</td></tr>
+  </table>
+  <p><b>Why not clean dev/test?</b> The test set is the official one used in research (WAT shared task). If we remove
+  the hard (long) sentences, our scores look better but are dishonest, and can't be compared with others. Keeping them
+  also lets us show <b>where each model breaks</b> (BLEU by sentence length).</p>
+
+  <h3>3.3 The 10 cleaning rules — with real removed examples</h3>
+  <p>Each rule is a tiny function in <code>clean.py</code> that answers "remove this pair? yes/no". They run in this order:</p>
+  <table>
+    <tr><th>#</th><th>Rule</th><th>Removed</th><th>Real example removed</th><th>Why remove it</th></tr>
+    <tr><td>1</td><td>Unicode NFC + spaces</td><td class="n">0</td><td><i>(fixes text, removes nothing)</i></td><td>Same letter always stored the same way</td></tr>
+    <tr><td>1b</td><td>Join English apostrophes</td><td class="n">0</td><td><code>Nurpur 's</code> → <code>Nurpur's</code></td><td>Training English was pre-split; test English is not</td></tr>
+    <tr><td>2</td><td>Empty side</td><td class="n">6,102</td><td><code>Password: Mot de passe:</code> ↔ <i>(empty)</i></td><td>Nothing to learn</td></tr>
+    <tr><td>3</td><td>Junk / software string</td><td class="n">68,191</td><td><code>_ Edit Full</code> ↔ <span class="hi">पूरा संपादित करें (_ E)</span></td><td>Menu text and placeholders like <code>% s</code> aren't sentences</td></tr>
+    <tr><td>4</td><td>Wrong script</td><td class="n">42,144</td><td><code>ninety-five</code> ↔ <span class="hi">९५</span>; garbled text <code>à¤ à¤²à¤¾...</code></td><td>Hindi side must be ≥70% Devanagari; English side must have no Devanagari</td></tr>
+    <tr><td>5</td><td>Identical source/target</td><td class="n">0</td><td>—</td><td>Rule 4 already caught every untranslated copy</td></tr>
+    <tr><td>6</td><td>Too short (&lt; 3 words)</td><td class="n">427,101</td><td><code>Dabur</code> ↔ <span class="hi">डाबर</span></td><td>Dictionary entries and names, not sentences</td></tr>
+    <tr><td>7</td><td>Too long (&gt; 40 words)</td><td class="n">106,586</td><td>Long legal sentences, e.g. "If a Bill is returned by the Governor…" (32 English words, but the Hindi has more than 40)</td><td>Slow to train, and often badly aligned</td></tr>
+    <tr><td>8</td><td>Length ratio &gt; 2</td><td class="n">18,645</td><td>26 English words ↔ <span class="hi">यह 28 भाषाओं में पठन सामग्री प्रदान करता है।</span> (9 words)</td><td>A big size mismatch = the Hindi is a translation of something else</td></tr>
+    <tr><td>9</td><td>Duplicate English</td><td class="n">190,601</td><td><code>ten of spades</code> (card game, repeated)</td><td>Repeats make the model memorise</td></tr>
+    <tr><td>10</td><td>Overlap with dev/test</td><td class="n">0</td><td>—</td><td>Would be "seeing the exam paper"</td></tr>
+  </table>
+  <p class="note">More real examples: <code>results/data/removed_examples.md</code> (5 random ones per rule).</p>
+
+  <h3>3.4 Unicode NFC — why the same letter can look different to a computer</h3>
+  <div class="analogy">The number "five" can be written as 5 or as 2+3. They mean the same thing, but a computer comparing
+  them character by character says they're different.</div>
+  <p>Hindi letters like <span class="hi">क़</span> can be stored as one code, or as <span class="hi">क</span> + the nukta dot <span class="hi">़</span>.
+  On screen both look identical, but the model would treat them as two different words. <b>NFC</b> (Normalization Form C) is a rule that
+  always picks one fixed way. We also remove invisible characters and extra spaces — but we <b>keep</b> ZWJ/ZWNJ, because in
+  Hindi those change how letters join (half-letters).</p>
+
+  <h3>3.5 Data leakage — the exam-paper problem</h3>
+  <div class="analogy">If a student has seen the exact exam questions while studying, a high mark proves nothing.</div>
+  <p>If a test sentence also appears in training, the model can just remember it. Rule 10 removes any training pair whose English
+  or Hindi appears in dev/test. Result: <b>0 overlaps</b>. The test set is news (it starts with
+  <i>"A black box in your car?"</i>), a different source from our training data.</p>
+
+  <h3>3.6 Why clean first, then sample 150k?</h3>
+  <p>If we sampled 150k from the raw 1.66M first, about half would be junk that we then delete. Cleaning first means all 150k are
+  usable. The sample is <b>random with seed 42</b>, so it's the same 150k every time, and it mixes all sources fairly.</p>
+  <p><b>Why 150k and not all 800k?</b> It's enough for M1–M3 to learn real translations, and one training epoch takes minutes on
+  our 6 GB laptop GPU. We can grow it later without changing anything else.</p>
+</section>
+
+<section id="params">
+  <h2><span class="num">4</span>Parameter table (data settings in <code>config/base.yaml</code>)</h2>
+  <table>
+    <tr><th>Parameter</th><th>Value</th><th>What it means</th><th>Why this value</th><th>If bigger / smaller</th></tr>
+    <tr><td>train_subset_size</td><td>150000</td><td>Training pairs we keep</td><td>Fits our GPU time; enough to learn</td><td>Bigger: better BLEU, slower. Smaller: underfits</td></tr>
+    <tr><td>debug_subset_size</td><td>2000</td><td>Tiny set for code tests</td><td>Runs in seconds on CPU</td><td>—</td></tr>
+    <tr><td>unicode_form</td><td>NFC</td><td>One fixed way to store each letter</td><td>Standard for Hindi text</td><td>—</td></tr>
+    <tr><td>fix_split_apostrophes</td><td>true</td><td>Join <code>'s</code>, <code>n't</code> in train English</td><td>Match how test English looks</td><td>—</td></tr>
+    <tr><td>min_words</td><td>3</td><td>Shortest sentence kept</td><td>Removes dictionary/menu entries</td><td>Bigger: loses short real sentences. Smaller: keeps word lists</td></tr>
+    <tr><td>max_words</td><td>40</td><td>Longest sentence kept</td><td>Speed + alignment quality</td><td>Bigger: slower training, more memory. Smaller: model never sees long sentences</td></tr>
+    <tr><td>max_length_ratio</td><td>2.0</td><td>Max longer/shorter word ratio</td><td>In our final data, 80% of pairs have a Hindi/English ratio between 0.8 and 1.4 (median 1.05)</td><td>Bigger: keeps misaligned pairs. Smaller: removes good free translations</td></tr>
+    <tr><td>min_script_ratio</td><td>0.7</td><td>Share of letters in the right script</td><td>Allows some English names/acronyms in Hindi</td><td>Bigger: removes more good pairs (e.g. "CD और DVD"). Smaller: keeps garbage</td></tr>
+    <tr><td>dedup_on</td><td>source</td><td>Repeated English sentence = duplicate</td><td>More variety in the 150k</td><td>"pair" would keep 1 English with many Hindi versions</td></tr>
+    <tr><td>seed</td><td>42</td><td>Fixes the random sample</td><td>Reproducible</td><td>—</td></tr>
+  </table>
+</section>
+
+<section id="stats">
+  <h2><span class="num">5</span>Data statistics (from the actual run)</h2>
+  <p class="note">No model is trained in this step, so there is no BLEU table. These are the data facts every model builds on.</p>
+  <table>
+    <tr><th>Split</th><th>Pairs</th><th>English words<br>mean / median / max</th><th>Hindi words<br>mean / median / max</th><th>Unique English words</th><th>Unique Hindi words</th></tr>
+    <tr><td>Raw train (non-empty)</td><td class="n">1,652,981</td><td class="n">13.06 / 9 / 1,917</td><td class="n">14.11 / 9 / 1,380</td><td class="n">191,092</td><td class="n">411,303</td></tr>
+    <tr><td><b>Our train</b></td><td class="n"><b>150,000</b></td><td class="n">14.65 / 13 / 40</td><td class="n">15.56 / 14 / 40</td><td class="n">67,790</td><td class="n">106,139</td></tr>
+    <tr><td>Dev</td><td class="n">520</td><td class="n">17.71 / 16 / 62</td><td class="n">17.90 / 16 / 59</td><td class="n">2,294</td><td class="n">2,549</td></tr>
+    <tr><td>Test</td><td class="n">2,507</td><td class="n">19.70 / 18 / 81</td><td class="n">22.75 / 20 / 76</td><td class="n">8,147</td><td class="n">8,365</td></tr>
+  </table>
+
+  <h3>Test set by sentence length (English words)</h3>
+  <p>These same 5 groups will be used for "BLEU by sentence length" for every model.</p>
+  <table>
+    <tr><th>1–10</th><th>11–20</th><th>21–30</th><th>31–40</th><th>&gt; 40</th></tr>
+    <tr><td class="n">404</td><td class="n">1,091</td><td class="n">668</td><td class="n">262</td><td class="n">82</td></tr>
+  </table>
+
+  <figure><img src="../figures/step01_cleaning_funnel.png" alt="Cleaning funnel">
+    <figcaption>Cleaning funnel: pairs left after each rule. The biggest cuts are "too short" (427k) and "duplicates" (191k).</figcaption></figure>
+  <figure><img src="../figures/step01_length_hist.png" alt="Length histograms">
+    <figcaption>Before cleaning, there's a huge spike at 1–3 words (menu items, dictionary words). After cleaning, lengths are a smooth 3–40 word curve.</figcaption></figure>
+  <figure><img src="../figures/step01_length_scatter.png" alt="Length scatter">
+    <figcaption>Each dot = one pair. Good pairs sit near the diagonal (similar length). Grey dots far from it (outside the red 2× lines) were misaligned and are removed.</figcaption></figure>
+  <figure><img src="../figures/step01_top_words.png" alt="Top words">
+    <figcaption>The most common words are small "function words" (the, of / <span class="hi">के, है, में</span>). This is Zipf's law: a few words are extremely common, most are rare.</figcaption></figure>
+</section>
+
+<section id="observed">
+  <h2><span class="num">6</span>What we observed &amp; why</h2>
+  <ul>
+    <li><b>More than half the raw data was removed</b> (1.66M → 0.80M). The biggest single cut was <b>too short</b>
+      (427k pairs). IITB has a large dictionary/glossary part (<code>Dabur ↔ डाबर</code>) that is useful for word lists but isn't real sentences.</li>
+    <li><b>190k duplicates</b> — for example repeated card-game strings (<code>ten of spades</code>) and repeated sentences from the same source documents.</li>
+    <li><b>Hindi has many more unique words than English</b> (106k vs 68k in the same 150k pairs). Hindi changes word endings a lot
+      (<span class="hi">लड़का / लड़के / लड़कों</span>), so one English word maps to many Hindi forms. This is exactly why Step 2 uses
+      <b>subword (BPE) tokenization</b> instead of whole words.</li>
+    <li><b>The test set is harder than our training data:</b> its sentences are longer (mean 19.7 vs 14.65 English words), and 82 test
+      sentences are over 40 words — longer than anything the models will see in training. It's also a different domain (news).
+      We expect modest BLEU scores, especially for M1.</li>
+    <li><b>0 leakage</b> between train and dev/test — the scores we report later will be honest.</li>
+    <li><b>Found during the run:</b> about 6% of the training English was pre-split (<code>Nurpur 's</code>, <code>do n't</code>), but the test English is
+      normal (<code>America's</code>). We added rule 1b to join them back (training English only). After the fix: 0 split apostrophes left.
+      Spaced hyphens (<code>river - bank</code>) were left alone, because the test set also uses <code>" - "</code> as a real dash.</li>
+    <li><b>Rule 3 had to be widened during testing:</b> IITB writes placeholders with spaces (<code>% s</code>, <code>_ Last</code>, <code>~ a</code>).
+      The first version of the rule missed them. On the first 20k pairs, the fix raised removals from 22 to 3,783.</li>
+  </ul>
+  <div class="warn">The cleaning is not perfect. In a random check of 30 final training pairs, about 26 were good translations.
+  The rest had problems: one misaligned pair (a story about a hare paired with a sentence about monkeys), OCR spelling errors,
+  and one garbled Hindi word. Rule 4 also wrongly removes some good pairs where the Hindi contains English acronyms (<code>Create CDs and DVDs ↔ CD और DVD बनाएँ</code>).
+  Rules can't catch everything without a translation model — this is a normal trade-off.</div>
+</section>
+
+<section id="say">
+  <h2><span class="num">7</span>How to say it in viva</h2>
+  <div class="say"><p>"We used the IIT Bombay English-Hindi corpus, 1.66 million sentence pairs. More than half was noise — software menu text,
+  single dictionary words, duplicates and misaligned pairs — so we cleaned it with 10 simple rules and kept about 800 thousand pairs.
+  From those, we took a random 150 thousand for training, with a fixed seed. We did not filter the official dev and test sets,
+  so our scores are honest and comparable, and we checked there is zero overlap between training and test."</p></div>
+</section>
+
+<section id="qa">
+  <h2><span class="num">8</span>Likely questions &amp; answers</h2>
+  <p class="note">Click a question to see the answer — try answering it out loud first!</p>
+  <details><summary>Which dataset did you use, and how big is it?</summary><p>IIT Bombay English-Hindi corpus v3.1 from Hugging Face: 1,659,083 training pairs, 520 dev, 2,507 test. After cleaning, 799,713 pairs; we used a random 150,000.</p></details>
+  <details><summary>Why did you clean the data? Give examples.</summary><p>Garbage in, garbage out. We removed empty lines, software strings like "_ Edit Full", wrong-script lines like "ninety-five ↔ ९५", single dictionary words like "Dabur ↔ डाबर", very long sentences, misaligned pairs (big length mismatch) and duplicates.</p></details>
+  <details><summary>Why didn't you clean the test set?</summary><p>It's the official benchmark. Filtering it would inflate our scores and make them not comparable with published results. Keeping long sentences also lets us show where each model fails.</p></details>
+  <details><summary>What is data leakage, and how did you prevent it?</summary><p>When test sentences also appear in training, the model can memorise them and the score is fake. We removed any training pair whose English or Hindi appears in dev or test, and the final check found 0 overlaps.</p></details>
+  <details><summary>What is Unicode NFC normalisation?</summary><p>The same Hindi letter can be stored in different code sequences (e.g. क़ as one code or क + nukta). NFC picks one standard form so the model doesn't see two "different" words that look identical.</p></details>
+  <details><summary>Why limit sentences to 40 words?</summary><p>Long sentences make training slower and use more GPU memory, and long pairs in IITB are more often misaligned. Of the raw pairs with at least 3 words, 90.6% have 40 words or fewer on both sides.</p></details>
+  <details><summary>Why 150k pairs and not all 800k?</summary><p>Training time on our 6 GB GPU. 150k is enough to learn real translations and lets us train all models in reasonable time. More data would likely give a few BLEU points more.</p></details>
+  <details><summary>Why does Hindi have more unique words than English?</summary><p>Hindi is morphologically rich: nouns and verbs change endings for gender, number and case (लड़का / लड़के / लड़कों). So one English word has many Hindi forms. This motivates subword tokenization in Step 2.</p></details>
+  <details><summary>Is your cleaned data perfect?</summary><p>No. In a random check of 30 pairs, about 26 were good. A few misaligned or OCR-damaged pairs remain, and the script rule also removes some good pairs with English acronyms. Rule-based cleaning is a trade-off.</p></details>
+  <details><summary>What are the most common words, and what does that tell you?</summary><p>Function words: "the, of, and" and "के, है, में". This is Zipf's law: a few words are very frequent and most words are rare — which is why rare words are a problem for word-level models.</p></details>
+</section>
+
+</main>
+
+<!-- Mermaid is stored locally (docs/viva/assets) so diagrams work WITHOUT internet. -->
+<script src="assets/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", fontFamily: "Segoe UI, Nirmala UI, sans-serif",
+    themeVariables: { fontSize: "16px" }, flowchart: { useMaxWidth: true } });
+</script>
+</body>
+</html>

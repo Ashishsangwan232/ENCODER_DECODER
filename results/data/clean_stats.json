@@ -1,0 +1,82 @@
+{
+  "funnel": [
+    [
+      "raw",
+      1659083
+    ],
+    [
+      "unicode_whitespace_normalised",
+      1659083
+    ],
+    [
+      "english_apostrophes_joined",
+      1659083
+    ],
+    [
+      "empty",
+      1652981
+    ],
+    [
+      "junk_or_software_string",
+      1584790
+    ],
+    [
+      "wrong_script",
+      1542646
+    ],
+    [
+      "identical_source_target",
+      1542646
+    ],
+    [
+      "too_short",
+      1115545
+    ],
+    [
+      "too_long",
+      1008959
+    ],
+    [
+      "bad_length_ratio",
+      990314
+    ],
+    [
+      "duplicate",
+      799713
+    ],
+    [
+      "leakage_dev_test",
+      799713
+    ]
+  ],
+  "removed_counts": {
+    "empty": 6102,
+    "junk_or_software_string": 68191,
+    "wrong_script": 42144,
+    "identical_source_target": 0,
+    "too_short": 427101,
+    "too_long": 106586,
+    "bad_length_ratio": 18645,
+    "duplicate": 190601,
+    "leakage_dev_test": 0
+  },
+  "clean_pool_size": 799713,
+  "train_subset_size": 150000,
+  "debug_subset_size": 2000,
+  "dev_size": 520,
+  "test_size": 2507,
+  "leakage_overlaps_in_train_subset": 0,
+  "config": {
+    "dataset_name": "cfilt/iitb-english-hindi",
+    "train_subset_size": 150000,
+    "debug_subset_size": 2000,
+    "unicode_form": "NFC",
+    "fix_split_apostrophes": true,
+    "min_words": 3,
+    "max_words": 40,
+    "max_length_ratio": 2.0,
+    "min_script_ratio": 0.7,
+    "dedup_on": "source",
+    "removed_examples_per_rule": 5
+  }
+}
