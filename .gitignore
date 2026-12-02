@@ -1,0 +1,47 @@
+# --- Python / environments / secrets ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+*.log
+
+# --- Data (too big for git; re-created by our scripts) ---
+# Ignore the CONTENTS but keep the empty folders (via .gitkeep).
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Model weights / checkpoints ---
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+
+# --- Kaggle / large outputs ---
+# Small results (metrics.json, params.md, PNG figures) stay tracked.
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.npy
+*.npz
+*.h5
+*.arrow
+hf_cache/
+wandb/
+runs/
+outputs/
+kaggle_outputs/
+
+# --- Editor / OS junk ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,8 @@
+# ============================================================
+# m1_lstm.yaml — Step 3 — LSTM Seq2Seq (no attention)
+# PLACEHOLDER: hyperparameters are filled in only after this model's
+# step plan is approved. Values here are merged on top of base.yaml.
+# ============================================================
+
+model_name: m1_lstm
+results_dir: results/m1_lstm

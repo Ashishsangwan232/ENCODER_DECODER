@@ -1,0 +1,8 @@
+# ============================================================
+# m4_marian.yaml — Step 6 — fine-tuned MarianMT (Helsinki-NLP/opus-mt-en-hi)
+# PLACEHOLDER: hyperparameters are filled in only after this model's
+# step plan is approved. Values here are merged on top of base.yaml.
+# ============================================================
+
+model_name: m4_marian
+results_dir: results/m4_marian

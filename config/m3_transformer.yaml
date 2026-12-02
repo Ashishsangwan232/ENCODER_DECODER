@@ -1,0 +1,8 @@
+# ============================================================
+# m3_transformer.yaml — Step 5 — Transformer from scratch
+# PLACEHOLDER: hyperparameters are filled in only after this model's
+# step plan is approved. Values here are merged on top of base.yaml.
+# ============================================================
+
+model_name: m3_transformer
+results_dir: results/m3_transformer

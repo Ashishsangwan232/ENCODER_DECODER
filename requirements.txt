@@ -1,0 +1,19 @@
+# Versions pinned from the working local environment (Python 3.11.15, 2026-12-02).
+#
+# PyTorch is installed SEPARATELY first, because the GPU (CUDA) build comes from
+# PyTorch's own index, not from PyPI:
+#   python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# (Kaggle/Colab already have a CUDA torch installed — skip that line there.)
+
+numpy==2.4.6
+pandas==3.1.2
+PyYAML==6.0.4
+tqdm==4.70.1
+datasets==5.2.0         # download the IITB corpus
+sentencepiece==0.2.3    # subword tokenizer (Step 2)
+sacrebleu==2.6.0        # BLEU / chrF / TER
+transformers==5.25.1    # M4 MarianMT only
+matplotlib==3.11.2
+seaborn==0.13.2         # heatmaps
+gradio==6.33.0          # demo app (Step 8)
+jupyter==1.1.1

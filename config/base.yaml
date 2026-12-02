@@ -1,0 +1,32 @@
+# ============================================================
+# base.yaml — settings SHARED by every model (M1–M4).
+# Each model's own yaml (e.g. m1_lstm.yaml) is merged on top of this.
+# If the same key appears in both, the model file wins.
+# ============================================================
+
+# --- Reproducibility ---
+seed: 42                  # same seed everywhere -> same random numbers -> same results
+
+# --- Translation direction ---
+src_lang: en              # source language (what we read)
+tgt_lang: hi              # target language (what we write)
+
+# --- Data ---
+data:
+  dataset_name: cfilt/iitb-english-hindi   # IIT Bombay En-Hi parallel corpus (Hugging Face)
+  train_subset_size: 150000   # PLACEHOLDER — final value decided in Step 1 plan
+  max_tokens: 40              # PLACEHOLDER — longest sentence we keep, confirmed in Step 1
+  debug_subset_size: 2000     # tiny subset for quick CPU tests of the whole pipeline
+
+# --- Hardware ---
+device: auto              # "auto" = use GPU (cuda) if available, otherwise CPU
+num_workers: auto         # "auto" = 0 on Windows (multiprocessing is fragile there), 2 elsewhere
+
+# --- Folders (relative to the project root; resolved with pathlib in src/utils/paths.py) ---
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  tokenizers: tokenizers
+  checkpoints: checkpoints
+  results: results
+  figures: docs/figures
