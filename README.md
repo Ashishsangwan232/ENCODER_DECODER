@@ -51,6 +51,10 @@ python -m src.utils.env_check
 
 ## Running on Kaggle
 
+**All model training (M1–M4) runs on Kaggle.** The local machine is used for writing code, quick debug
+runs on a 2,000-pair subset, translation and evaluation. A full training run is blocked locally
+(`allow_local_training: false` in `config/base.yaml`).
+
 In the first notebook cell (turn **Internet ON** in the notebook settings):
 
 ```python

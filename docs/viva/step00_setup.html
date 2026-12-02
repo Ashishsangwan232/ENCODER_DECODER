@@ -1,241 +1,588 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Step 0 — Setup: What is NMT & Encoder-Decoder | Viva Notes</title>
-<style>
-  :root {
-    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #5b6270;
-    --accent: #2f5bd3; --accent-soft: #e8eefc; --green: #1d7a4f; --green-soft: #e5f4ec;
-    --amber: #9a6200; --amber-soft: #fdf3dc; --line: #e3e1da;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.65 "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
-  }
-  .hi { font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
-  header { background: #1f2a44; color: #fff; padding: 40px 24px 32px; }
-  header .wrap { max-width: 900px; margin: auto; }
-  header .tag { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-  header h1 { margin: 6px 0 8px; font-size: 32px; line-height: 1.25; }
-  header p { margin: 0; opacity: .85; }
-  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 5; }
-  nav .wrap { max-width: 900px; margin: auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 24px; }
-  nav a { white-space: nowrap; font-size: 14px; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
-  nav a:hover { background: var(--accent-soft); color: var(--accent); }
-  main { max-width: 900px; margin: auto; padding: 8px 24px 80px; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin-top: 24px; }
-  h2 { margin: 0 0 12px; font-size: 23px; }
-  h2 .num { display: inline-block; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 8px; background: var(--accent); color: #fff; font-size: 16px; margin-right: 10px; }
-  h3 { margin: 26px 0 8px; font-size: 19px; color: var(--accent); }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
-  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f1efe9; }
-  .analogy { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
-  .analogy::before { content: "💡 Analogy"; display: block; font-weight: 700; color: var(--amber); font-size: 14px; margin-bottom: 2px; }
-  .formula { background: #f4f6fb; border: 1px dashed #b9c4e4; border-radius: 8px; padding: 14px 16px; font-family: "Cambria Math", "Times New Roman", serif; font-size: 19px; text-align: center; margin: 12px 0; }
-  .say { background: var(--green-soft); border: 2px solid var(--green); border-radius: 12px; padding: 16px 20px; }
-  .say::before { content: "🎤 How to say it in viva"; display: block; font-weight: 700; color: var(--green); margin-bottom: 6px; }
-  .say p { margin: 0; font-style: italic; }
-  .note { color: var(--muted); font-size: 15px; }
-  .mermaid { background: #fff; text-align: center; margin: 14px 0; }
-  details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fcfbf8; }
-  details[open] { background: #fff; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { margin: 8px 0 2px; }
-  code { background: #f1efe9; padding: 1px 6px; border-radius: 5px; font-size: 14px; }
-  .checklist li { margin: 4px 0; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 0 — Setup: What is NMT & Encoder-Decoder | Viva Notes</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --ink: #1f2328;
+      --muted: #5b6270;
+      --accent: #2f5bd3;
+      --accent-soft: #e8eefc;
+      --green: #1d7a4f;
+      --green-soft: #e5f4ec;
+      --amber: #9a6200;
+      --amber-soft: #fdf3dc;
+      --line: #e3e1da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.65 "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+    }
+
+    .hi {
+      font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+    }
+
+    header {
+      background: #1f2a44;
+      color: #fff;
+      padding: 40px 24px 32px;
+    }
+
+    header .wrap {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    header .tag {
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+
+    header h1 {
+      margin: 6px 0 8px;
+      font-size: 32px;
+      line-height: 1.25;
+    }
+
+    header p {
+      margin: 0;
+      opacity: .85;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      z-index: 5;
+    }
+
+    nav .wrap {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 24px;
+    }
+
+    nav a {
+      white-space: nowrap;
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 8px 24px 80px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+    }
+
+    h2 .num {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    h3 {
+      margin: 26px 0 8px;
+      font-size: 19px;
+      color: var(--accent);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1efe9;
+    }
+
+    .analogy {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    .analogy::before {
+      content: "💡 Analogy";
+      display: block;
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .formula {
+      background: #f4f6fb;
+      border: 1px dashed #b9c4e4;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 19px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .say {
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .say::before {
+      content: "🎤 How to say it in viva";
+      display: block;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .say p {
+      margin: 0;
+      font-style: italic;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mermaid {
+      background: #fff;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      background: #fcfbf8;
+    }
+
+    details[open] {
+      background: #fff;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details p {
+      margin: 8px 0 2px;
+    }
+
+    code {
+      background: #f1efe9;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .checklist li {
+      margin: 4px 0;
+    }
+  </style>
 </head>
+
 <body>
 
-<header><div class="wrap">
-  <div class="tag">Viva notes · Step 0 of 10</div>
-  <h1>Setup — What is NMT, and what is an Encoder-Decoder?</h1>
-  <p>English → Hindi Neural Machine Translation · DL for NLP project</p>
-</div></header>
+  <header>
+    <div class="wrap">
+      <div class="tag">Viva notes · Step 0 of 10</div>
+      <h1>Setup — What is NMT, and what is an Encoder-Decoder?</h1>
+      <p>English → Hindi Neural Machine Translation · DL for NLP project</p>
+    </div>
+  </header>
 
-<nav><div class="wrap">
-  <a href="#did">1. What we did</a><a href="#diagram">2. Diagram</a><a href="#concepts">3. Concepts</a>
-  <a href="#params">4. Parameters</a><a href="#eval">5. Evaluation</a><a href="#observed">6. Observed</a>
-  <a href="#say">7. Say it</a><a href="#qa">8. Q&amp;A</a>
-</div></nav>
+  <nav>
+    <div class="wrap">
+      <a href="#did">1. What we did</a><a href="#diagram">2. Diagram</a><a href="#concepts">3. Concepts</a>
+      <a href="#params">4. Parameters</a><a href="#eval">5. Evaluation</a><a href="#observed">6. Observed</a>
+      <a href="#say">7. Say it</a><a href="#qa">8. Q&amp;A</a>
+    </div>
+  </nav>
 
-<main>
+  <main>
 
-<section id="did">
-  <h2><span class="num">1</span>What we did (simple)</h2>
-  <p>We built the empty "house" for the project before moving in the furniture:</p>
-  <ul class="checklist">
-    <li>📁 made the folders — data, tokenizers, code, results, docs…</li>
-    <li>⚙️ put <b>every setting in YAML config files</b>, so nothing is hidden inside the code</li>
-    <li>🎲 wrote a <code>set_seed(42)</code> function so every run gives the same random numbers</li>
-    <li>🐍 made a Python 3.11 environment with PyTorch + GPU support</li>
-    <li>🔤 checked that Hindi text shows correctly in our plots</li>
-  </ul>
-  <p>No model was trained yet. This step is about <b>reproducibility</b> and <b>organisation</b>.</p>
-</section>
+    <section id="did">
+      <h2><span class="num">1</span>What we did (simple)</h2>
+      <p>We built the empty "house" for the project before moving in the furniture:</p>
+      <ul class="checklist">
+        <li>📁 made the folders — data, tokenizers, code, results, docs…</li>
+        <li>⚙️ put <b>every setting in YAML config files</b>, so nothing is hidden inside the code</li>
+        <li>🎲 wrote a <code>set_seed(42)</code> function so every run gives the same random numbers</li>
+        <li>🐍 made a Python 3.11 environment with PyTorch + GPU support</li>
+        <li>🔤 checked that Hindi text shows correctly in our plots</li>
+      </ul>
+      <p>No model was trained yet. This step is about <b>reproducibility</b> and <b>organisation</b>.</p>
+    </section>
 
-<section id="diagram">
-  <h2><span class="num">2</span>Diagram — the big picture</h2>
-  <div class="mermaid">
-flowchart TB
-    A["English sentence<br/><i>I am going home</i>"] --> T1["Tokenizer<br/>split into pieces"]
-    T1 --> ENC["ENCODER<br/>reads and understands"]
-    ENC -- "meaning as numbers (vectors)" --> DEC["DECODER<br/>writes Hindi one piece at a time"]
-    DEC --> T2["Detokenize<br/>join pieces"]
-    T2 --> B["Hindi sentence<br/>मैं घर जा रहा हूँ"]
-  </div>
-</section>
+    <section id="diagram">
+      <h2><span class="num">2</span>Diagram — the big picture</h2>
+      <div class="mermaid">
+        flowchart TB
+        A["English sentence<br /><i>I am going home</i>"] --> T1["Tokenizer<br />split into pieces"]
+        T1 --> ENC["ENCODER<br />reads and understands"]
+        ENC -- "meaning as numbers (vectors)" --> DEC["DECODER<br />writes Hindi one piece at a time"]
+        DEC --> T2["Detokenize<br />join pieces"]
+        T2 --> B["Hindi sentence<br />मैं घर जा रहा हूँ"]
+      </div>
+    </section>
 
-<section id="concepts">
-  <h2><span class="num">3</span>Key concepts explained</h2>
+    <section id="concepts">
+      <h2><span class="num">3</span>Key concepts explained</h2>
 
-  <h3>3.1 What is Machine Translation (MT)?</h3>
-  <div class="analogy">A human translator reads the whole English sentence, understands it, then writes it in Hindi.
-  Machine Translation is a computer doing the same job.</div>
-  <table>
-    <tr><th>Generation</th><th>How it worked</th><th>Problem</th></tr>
-    <tr><td>Rule-based</td><td>Linguists wrote grammar rules + dictionaries by hand</td><td>Too many rules; breaks on new sentences</td></tr>
-    <tr><td>Statistical (SMT)</td><td>Counted which phrases usually translate to which, from lots of data</td><td>Many separate parts; word order is hard (English SVO vs Hindi SOV)</td></tr>
-    <tr><td><b>Neural (NMT)</b></td><td>One neural network learns the whole mapping from examples</td><td>Needs lots of data + GPU — but much more fluent</td></tr>
-  </table>
+      <h3>3.1 What is Machine Translation (MT)?</h3>
+      <div class="analogy">A human translator reads the whole English sentence, understands it, then writes it in Hindi.
+        Machine Translation is a computer doing the same job.</div>
+      <table>
+        <tr>
+          <th>Generation</th>
+          <th>How it worked</th>
+          <th>Problem</th>
+        </tr>
+        <tr>
+          <td>Rule-based</td>
+          <td>Linguists wrote grammar rules + dictionaries by hand</td>
+          <td>Too many rules; breaks on new sentences</td>
+        </tr>
+        <tr>
+          <td>Statistical (SMT)</td>
+          <td>Counted which phrases usually translate to which, from lots of data</td>
+          <td>Many separate parts; word order is hard (English SVO vs Hindi SOV)</td>
+        </tr>
+        <tr>
+          <td><b>Neural (NMT)</b></td>
+          <td>One neural network learns the whole mapping from examples</td>
+          <td>Needs lots of data + GPU — but much more fluent</td>
+        </tr>
+      </table>
 
-  <h3>3.2 What is Neural Machine Translation (NMT)?</h3>
-  <p>A single neural network that takes an English sentence and produces a Hindi sentence. It <b>learns only from
-  examples</b> of sentence pairs (English + its correct Hindi). These pairs are called <b>parallel data</b>.</p>
-  <p>Technically, NMT learns the probability of a Hindi sentence <b>y</b> given an English sentence <b>x</b>:</p>
-  <div class="formula">P(y | x) = P(y₁ | x) · P(y₂ | y₁, x) · P(y₃ | y₁, y₂, x) · …</div>
-  <p><b>In words:</b> the chance of the whole Hindi sentence = the chance of the 1st word given the English,
-  × the chance of the 2nd word given the English and the 1st word, and so on.
-  So the model writes <b>one word (piece) at a time</b>, each time looking at the English and at what it has already written.
-  This is called <b>autoregressive</b> decoding.</p>
+      <h3>3.2 What is Neural Machine Translation (NMT)?</h3>
+      <p>A single neural network that takes an English sentence and produces a Hindi sentence. It <b>learns only from
+          examples</b> of sentence pairs (English + its correct Hindi). These pairs are called <b>parallel data</b>.</p>
+      <p>Technically, NMT learns the probability of a Hindi sentence <b>y</b> given an English sentence <b>x</b>:</p>
+      <div class="formula">P(y | x) = P(y₁ | x) · P(y₂ | y₁, x) · P(y₃ | y₁, y₂, x) · …</div>
+      <p><b>In words:</b> the chance of the whole Hindi sentence = the chance of the 1st word given the English,
+        × the chance of the 2nd word given the English and the 1st word, and so on.
+        So the model writes <b>one word (piece) at a time</b>, each time looking at the English and at what it has
+        already written.
+        This is called <b>autoregressive</b> decoding.</p>
 
-  <h3>3.3 What is an Encoder-Decoder?</h3>
-  <div class="analogy">Two people working together. The <b>encoder</b> is a listener: it reads the English sentence and
-  turns its <i>meaning</i> into numbers (vectors). The <b>decoder</b> is a writer: it takes that meaning and writes the
-  Hindi sentence word by word.</div>
-  <div class="mermaid">
-flowchart TB
-    subgraph Encoder["ENCODER — reads English"]
-      direction LR
-      e1["I"] --> e2["am"] --> e3["going"] --> e4["home"]
-    end
-    subgraph Decoder["DECODER — writes Hindi, one word at a time"]
-      direction LR
-      d0["START"] --> d1["मैं"] --> d2["घर"] --> d3["जा"] --> d4["रहा"] --> d5["हूँ"] --> d6["END"]
-    end
-    Encoder -- "context: meaning in numbers" --> Decoder
-  </div>
-  <p>Notice: English is <i>I am going home</i> (subject–verb–object); Hindi is <span class="hi"><i>मैं घर जा रहा हूँ</i></span>
-  (subject–object–verb). The word order changes, and the number of words changes. So we can't translate word by word —
-  we must read the <b>whole</b> sentence first. The encoder-decoder design solves exactly this.</p>
-  <p><b>Why separate encoder and decoder?</b> Input and output are in different languages, can have different lengths,
-  and different word orders. Splitting "understand" and "generate" handles all three.</p>
+      <h3>3.3 What is an Encoder-Decoder?</h3>
+      <div class="analogy">Two people working together. The <b>encoder</b> is a listener: it reads the English sentence
+        and
+        turns its <i>meaning</i> into numbers (vectors). The <b>decoder</b> is a writer: it takes that meaning and
+        writes the
+        Hindi sentence word by word.</div>
+      <div class="mermaid">
+        flowchart TB
+        subgraph Encoder["ENCODER — reads English"]
+        direction LR
+        e1["I"] --> e2["am"] --> e3["going"] --> e4["home"]
+        end
+        subgraph Decoder["DECODER — writes Hindi, one word at a time"]
+        direction LR
+        d0["START"] --> d1["मैं"] --> d2["घर"] --> d3["जा"] --> d4["रहा"] --> d5["हूँ"] --> d6["END"]
+        end
+        Encoder -- "context: meaning in numbers" --> Decoder
+      </div>
+      <p>Notice: English is <i>I am going home</i> (subject–verb–object); Hindi is <span class="hi"><i>मैं घर जा रहा
+            हूँ</i></span>
+        (subject–object–verb). The word order changes, and the number of words changes. So we can't translate word by
+        word —
+        we must read the <b>whole</b> sentence first. The encoder-decoder design solves exactly this.</p>
+      <p><b>Why separate encoder and decoder?</b> Input and output are in different languages, can have different
+        lengths,
+        and different word orders. Splitting "understand" and "generate" handles all three.</p>
 
-  <p>All four of our models are encoder-decoders. They differ in <b>how the decoder sees the English</b>:</p>
-  <table>
-    <tr><th>Model</th><th>How the decoder sees the English</th></tr>
-    <tr><td>M1 LSTM</td><td>Only ONE summary vector of the whole sentence (the "bottleneck")</td></tr>
-    <tr><td>M2 LSTM + Attention</td><td>Can look back at EVERY English word, choosing what to focus on</td></tr>
-    <tr><td>M3 Transformer</td><td>Attention everywhere, no recurrence — every word looks at every word, in parallel</td></tr>
-    <tr><td>M4 MarianMT</td><td>Same idea as the Transformer, but already pre-trained on millions of sentences</td></tr>
-  </table>
+      <p>All four of our models are encoder-decoders. They differ in <b>how the decoder sees the English</b>:</p>
+      <table>
+        <tr>
+          <th>Model</th>
+          <th>How the decoder sees the English</th>
+        </tr>
+        <tr>
+          <td>M1 LSTM</td>
+          <td>Only ONE summary vector of the whole sentence (the "bottleneck")</td>
+        </tr>
+        <tr>
+          <td>M2 LSTM + Attention</td>
+          <td>Can look back at EVERY English word, choosing what to focus on</td>
+        </tr>
+        <tr>
+          <td>M3 Transformer</td>
+          <td>Attention everywhere, no recurrence — every word looks at every word, in parallel</td>
+        </tr>
+        <tr>
+          <td>M4 MarianMT</td>
+          <td>Same idea as the Transformer, but already pre-trained on millions of sentences</td>
+        </tr>
+      </table>
 
-  <h3>3.4 Why reproducibility (seeds + configs) matters</h3>
-  <div class="analogy">A science experiment must be repeatable — if your friend follows your steps, they should get the same result.</div>
-  <p>Neural networks use randomness: starting weights, shuffling data, dropout. Fixing the <b>seed</b> = fixing the dice,
-  so the same code gives the same numbers. Keeping hyperparameters in <b>config files</b> = writing down the recipe,
-  so we always know exactly what produced each result.</p>
-  <p class="note">Honest note: on different GPUs, tiny differences can still appear even with the same seed.</p>
+      <h3>3.4 Why reproducibility (seeds + configs) matters</h3>
+      <div class="analogy">A science experiment must be repeatable — if your friend follows your steps, they should get
+        the same result.</div>
+      <p>Neural networks use randomness: starting weights, shuffling data, dropout. Fixing the <b>seed</b> = fixing the
+        dice,
+        so the same code gives the same numbers. Keeping hyperparameters in <b>config files</b> = writing down the
+        recipe,
+        so we always know exactly what produced each result.</p>
+      <p class="note">Honest note: on different GPUs, tiny differences can still appear even with the same seed.</p>
 
-  <h3>3.5 Why a GPU?</h3>
-  <p>Training is millions of matrix multiplications. A CPU does a few at a time; a GPU does thousands in parallel.
-  We use our laptop's RTX 3050 (6 GB) for the small models, and Kaggle's free 16 GB GPUs for the big pre-trained one.</p>
-</section>
+      <h3>3.5 Why a GPU?</h3>
+      <p>Training is millions of matrix multiplications. A CPU does a few at a time; a GPU does thousands in parallel.
+        <b>All training (M1–M4) runs on Kaggle's free GPUs</b> (T4/P100, 16 GB). Long training runs keep a laptop GPU hot for hours,
+        so we protect the laptop's RTX 3050 (6 GB): it is only used for short local runs — quick debug tests on 2,000 pairs,
+        translating sentences, and evaluation. A guard in the code (<code>allow_local_training: false</code>) stops a full
+        training run from starting anywhere except Kaggle.</p>
+    </section>
 
-<section id="params">
-  <h2><span class="num">4</span>Parameter table</h2>
-  <p>No model yet. These are the shared settings in <code>config/base.yaml</code>:</p>
-  <table>
-    <tr><th>Parameter</th><th>Value</th><th>What it means</th><th>Why</th></tr>
-    <tr><td>seed</td><td>42</td><td>Fixes all random number generators</td><td>Reproducible results</td></tr>
-    <tr><td>src_lang → tgt_lang</td><td>en → hi</td><td>Translation direction</td><td>Project goal</td></tr>
-    <tr><td>device</td><td>auto</td><td>GPU if present, else CPU</td><td>Same code runs on laptop, Kaggle, or CPU</td></tr>
-    <tr><td>debug_subset_size</td><td>2000</td><td>Tiny data for quick tests</td><td>Catch bugs in minutes, not hours</td></tr>
-    <tr><td>num_workers</td><td>auto (0 on Windows)</td><td>Parallel data-loading processes</td><td>Windows multiprocessing is fragile</td></tr>
-  </table>
-</section>
+    <section id="params">
+      <h2><span class="num">4</span>Parameter table</h2>
+      <p>No model yet. These are the shared settings in <code>config/base.yaml</code>:</p>
+      <table>
+        <tr>
+          <th>Parameter</th>
+          <th>Value</th>
+          <th>What it means</th>
+          <th>Why</th>
+        </tr>
+        <tr>
+          <td>seed</td>
+          <td>42</td>
+          <td>Fixes all random number generators</td>
+          <td>Reproducible results</td>
+        </tr>
+        <tr>
+          <td>src_lang → tgt_lang</td>
+          <td>en → hi</td>
+          <td>Translation direction</td>
+          <td>Project goal</td>
+        </tr>
+        <tr>
+          <td>device</td>
+          <td>auto</td>
+          <td>GPU if present, else CPU</td>
+          <td>Same code runs on laptop, Kaggle, or CPU</td>
+        </tr>
+        <tr>
+          <td>allow_local_training</td>
+          <td>false</td>
+          <td>Full training may run only on Kaggle/Colab</td>
+          <td>Protects the laptop GPU from hours of heavy load; short debug runs are still allowed locally</td>
+        </tr>
+        <tr>
+          <td>debug_subset_size</td>
+          <td>2000</td>
+          <td>Tiny data for quick tests</td>
+          <td>Catch bugs in minutes, not hours</td>
+        </tr>
+        <tr>
+          <td>num_workers</td>
+          <td>auto (0 on Windows)</td>
+          <td>Parallel data-loading processes</td>
+          <td>Windows multiprocessing is fragile</td>
+        </tr>
+      </table>
+    </section>
 
-<section id="eval">
-  <h2><span class="num">5</span>Evaluation matrix</h2>
-  <p class="note">Not applicable — no model is trained in Step 0.</p>
-</section>
+    <section id="eval">
+      <h2><span class="num">5</span>Evaluation matrix</h2>
+      <p class="note">Not applicable — no model is trained in Step 0.</p>
+    </section>
 
-<section id="observed">
-  <h2><span class="num">6</span>What we observed &amp; why</h2>
-  <p>We ran <code>python -m src.utils.env_check</code> on the laptop. Real output:</p>
-  <table>
-    <tr><th>Item</th><th>Result</th></tr>
-    <tr><td>Python</td><td>3.11.15 (in <code>.venv</code>)</td></tr>
-    <tr><td>PyTorch</td><td>2.11.0 with CUDA 12.8</td></tr>
-    <tr><td>GPU</td><td>NVIDIA GeForce RTX 3050 6GB Laptop GPU — 6.44 GB total, 5.41 GB free</td></tr>
-    <tr><td>Key libraries</td><td>sentencepiece 0.2.3 · sacrebleu 2.6.0 · transformers 5.25.1 · datasets 5.2.0</td></tr>
-    <tr><td>Hindi font</td><td>Nirmala UI (comes with Windows)</td></tr>
-  </table>
+    <section id="observed">
+      <h2><span class="num">6</span>What we observed &amp; why</h2>
+      <p>We ran <code>python -m src.utils.env_check</code> on the laptop. Real output:</p>
+      <table>
+        <tr>
+          <th>Item</th>
+          <th>Result</th>
+        </tr>
+        <tr>
+          <td>Python</td>
+          <td>3.11.15 (in <code>.venv</code>)</td>
+        </tr>
+        <tr>
+          <td>PyTorch</td>
+          <td>2.11.0 with CUDA 12.8</td>
+        </tr>
+        <tr>
+          <td>GPU</td>
+          <td>NVIDIA GeForce RTX 3050 6GB Laptop GPU — 6.44 GB total, 5.41 GB free</td>
+        </tr>
+        <tr>
+          <td>Key libraries</td>
+          <td>sentencepiece 0.2.3 · sacrebleu 2.6.0 · transformers 5.25.1 · datasets 5.2.0</td>
+        </tr>
+        <tr>
+          <td>Hindi font</td>
+          <td>Nirmala UI (comes with Windows)</td>
+        </tr>
+      </table>
 
-  <h3>Seed test</h3>
-  <p>We called <code>set_seed(42)</code>, drew 3 random numbers, then did it again:</p>
-  <table>
-    <tr><th>Run</th><th>torch.rand(3)</th></tr>
-    <tr><td>1st</td><td>[0.88227, 0.91500, 0.38286]</td></tr>
-    <tr><td>2nd</td><td>[0.88227, 0.91500, 0.38286]</td></tr>
-  </table>
-  <p><b>Identical</b> — on the CPU and on the GPU. This shows the seed really controls the randomness.</p>
+      <h3>Seed test</h3>
+      <p>We called <code>set_seed(42)</code>, drew 3 random numbers, then did it again:</p>
+      <table>
+        <tr>
+          <th>Run</th>
+          <th>torch.rand(3)</th>
+        </tr>
+        <tr>
+          <td>1st</td>
+          <td>[0.88227, 0.91500, 0.38286]</td>
+        </tr>
+        <tr>
+          <td>2nd</td>
+          <td>[0.88227, 0.91500, 0.38286]</td>
+        </tr>
+      </table>
+      <p><b>Identical</b> — on the CPU and on the GPU. This shows the seed really controls the randomness.</p>
 
-  <h3>Hindi font check</h3>
-  <p>A test plot with Hindi text. All matras and joined letters (like स्ते, ैं, ूँ) draw correctly, with no empty boxes:</p>
-  <p style="text-align:center"><img src="../figures/font_check.png" alt="Hindi font test" style="max-width:100%;border:1px solid var(--line);border-radius:8px"></p>
-  <p class="note">Why this matters: matplotlib's default font has no Devanagari letters, so Hindi would show as □□□.
-  We point matplotlib to a Devanagari font in <code>src/utils/plotting.py</code>, so every later figure (attention heatmaps etc.) is readable.</p>
+      <h3>Hindi font check</h3>
+      <p>A test plot with Hindi text. All matras and joined letters (like स्ते, ैं, ूँ) draw correctly, with no empty
+        boxes:</p>
+      <p style="text-align:center"><img src="../figures/font_check.png" alt="Hindi font test"
+          style="max-width:100%;border:1px solid var(--line);border-radius:8px"></p>
+      <p class="note">Why this matters: matplotlib's default font has no Devanagari letters, so Hindi would show as □□□.
+        We point matplotlib to a Devanagari font in <code>src/utils/plotting.py</code>, so every later figure (attention
+        heatmaps etc.) is readable.</p>
 
-  <h3>Free GPU memory</h3>
-  <p>Only ~5.4 of 6.4 GB is free, because Windows uses some for the display. Our small models (M1–M3) must fit in this.
-  That's why M4 (a large pre-trained model) will be fine-tuned on Kaggle (16 GB).</p>
-</section>
+      <h3>Free GPU memory</h3>
+      <p>Only ~5.4 of 6.4 GB is free, because Windows uses some for the display. That's enough for short local tests,
+        but all real training runs on Kaggle (16 GB), which also protects the laptop from hours of heavy load.</p>
+    </section>
 
-<section id="say">
-  <h2><span class="num">7</span>How to say it in viva</h2>
-  <div class="say"><p>"Neural machine translation means one neural network learns to translate just from examples of sentence
-  pairs. We use the encoder-decoder design: the encoder reads the full English sentence and turns its meaning into vectors,
-  and the decoder writes the Hindi sentence one word at a time using that meaning. We need this because Hindi has a different
-  word order and length than English, so word-by-word translation fails. All four of our models are encoder-decoders;
-  they differ in how the decoder looks at the English."</p></div>
-</section>
+    <section id="say">
+      <h2><span class="num">7</span>How to say it in viva</h2>
+      <div class="say">
+        <p>"Neural machine translation means one neural network learns to translate just from examples of sentence
+          pairs. We use the encoder-decoder design: the encoder reads the full English sentence and turns its meaning
+          into vectors,
+          and the decoder writes the Hindi sentence one word at a time using that meaning. We need this because Hindi
+          has a different
+          word order and length than English, so word-by-word translation fails. All four of our models are
+          encoder-decoders;
+          they differ in how the decoder looks at the English."</p>
+      </div>
+    </section>
 
-<section id="qa">
-  <h2><span class="num">8</span>Likely questions &amp; answers</h2>
-  <p class="note">Click a question to see the answer — try answering it out loud first!</p>
-  <details><summary>What is NMT?</summary><p>Translation done by one neural network trained end-to-end on parallel sentence pairs.</p></details>
-  <details><summary>What is parallel data?</summary><p>The same sentence in two languages, aligned pair by pair. Our source: the IIT Bombay English-Hindi corpus.</p></details>
-  <details><summary>Why encoder-decoder and not one network?</summary><p>Input and output differ in language, length and word order; one part understands, the other generates.</p></details>
-  <details><summary>What does "autoregressive" decoding mean?</summary><p>The decoder produces one token at a time, feeding its previous output back in as the next input.</p></details>
-  <details><summary>Why did NMT replace statistical MT?</summary><p>It learns the whole mapping jointly, uses context better, and produces more fluent sentences.</p></details>
-  <details><summary>Why fix the random seed?</summary><p>So results are repeatable and comparisons between models are fair.</p></details>
-  <details><summary>Why put hyperparameters in config files?</summary><p>The exact settings for every result are saved, and can be changed without touching the code.</p></details>
-  <details><summary>Why Python 3.11 and not the latest?</summary><p>Kaggle/Colab use 3.10–3.12; matching versions avoids "works on my laptop, fails on the server".</p></details>
-  <details><summary>Why use both a laptop GPU and Kaggle?</summary><p>Small models fit in 6 GB locally; the pre-trained MarianMT needs more memory, which Kaggle gives for free.</p></details>
-</section>
+    <section id="qa">
+      <h2><span class="num">8</span>Likely questions &amp; answers</h2>
+      <p class="note">Click a question to see the answer — try answering it out loud first!</p>
+      <details>
+        <summary>What is NMT?</summary>
+        <p>Translation done by one neural network trained end-to-end on parallel sentence pairs.</p>
+      </details>
+      <details>
+        <summary>What is parallel data?</summary>
+        <p>The same sentence in two languages, aligned pair by pair. Our source: the IIT Bombay English-Hindi corpus.
+        </p>
+      </details>
+      <details>
+        <summary>Why encoder-decoder and not one network?</summary>
+        <p>Input and output differ in language, length and word order; one part understands, the other generates.</p>
+      </details>
+      <details>
+        <summary>What does "autoregressive" decoding mean?</summary>
+        <p>The decoder produces one token at a time, feeding its previous output back in as the next input.</p>
+      </details>
+      <details>
+        <summary>Why did NMT replace statistical MT?</summary>
+        <p>It learns the whole mapping jointly, uses context better, and produces more fluent sentences.</p>
+      </details>
+      <details>
+        <summary>Why fix the random seed?</summary>
+        <p>So results are repeatable and comparisons between models are fair.</p>
+      </details>
+      <details>
+        <summary>Why put hyperparameters in config files?</summary>
+        <p>The exact settings for every result are saved, and can be changed without touching the code.</p>
+      </details>
+      <details>
+        <summary>Why Python 3.11 and not the latest?</summary>
+        <p>Kaggle/Colab use 3.10–3.12; matching versions avoids "works on my laptop, fails on the server".</p>
+      </details>
+      <details>
+        <summary>Where did you train your models, and why?</summary>
+        <p>All four models were trained on Kaggle's free GPUs (16 GB). Hours of training would overheat and wear the laptop
+          GPU, and Kaggle has more memory. The laptop was used only for writing code, quick debug runs and evaluation.
+        </p>
+      </details>
+    </section>
 
-</main>
+  </main>
 
-<!-- Mermaid is stored locally (docs/viva/assets) so diagrams work WITHOUT internet. -->
-<script src="assets/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({ startOnLoad: true, theme: "neutral", fontFamily: "Segoe UI, Nirmala UI, sans-serif",
-    themeVariables: { fontSize: "17px" }, flowchart: { useMaxWidth: true } });
-</script>
+  <!-- Mermaid is stored locally (docs/viva/assets) so diagrams work WITHOUT internet. -->
+  <script src="assets/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true, theme: "neutral", fontFamily: "Segoe UI, Nirmala UI, sans-serif",
+      themeVariables: { fontSize: "17px" }, flowchart: { useMaxWidth: true }
+    });
+  </script>
 </body>
+
 </html>

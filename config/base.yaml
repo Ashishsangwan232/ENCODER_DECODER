@@ -29,6 +29,9 @@ data:
 
 # --- Hardware ---
 device: auto              # "auto" = use GPU (cuda) if available, otherwise CPU
+allow_local_training: false  # false = full training (M1–M4) runs ONLY on Kaggle/Colab, to protect the laptop GPU.
+                             # Locally we may still use the GPU for short runs: --debug training on
+                             # the 2,000-pair subset, translating, evaluating, plotting.
 num_workers: auto         # "auto" = 0 on Windows (multiprocessing is fragile there), 2 elsewhere
 
 # --- Folders (relative to the project root; resolved with pathlib in src/utils/paths.py) ---
